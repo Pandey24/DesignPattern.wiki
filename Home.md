@@ -11,12 +11,8 @@ Design Patterns are categorized mainly into three categories:
 ** Creational Design Pattern**
 **These patterns focus on object creation and instantiation**. They provide ways to create objects while hiding the creation logic or making the system independent of the object creation process. 
 Certainly, here's a list of commonly used design patterns categorized by their purposes, along with simple explanations and real-world examples:
-1. **Singleton Pattern:**
-   - **Why:** Ensures a class has only one instance and provides global access to it.
-   - **When:** When you want to restrict an object to a single instance, like a printer queue.
-   - **Problem:** Prevents multiple instances of a class from being created, which is helpful for managing shared resources.
 
-2. **Factory Method Pattern:**
+###  Factory Method Pattern:
    - **Why:** Defines an interface for creating objects but lets subclasses decide which class to instantiate.in simple words, it is used when all the 
      object creation and business logic we need to keep at one place.
    - **When:** When you want to create objects with similar behaviors but different implementations.
@@ -24,24 +20,34 @@ Certainly, here's a list of commonly used design patterns categorized by their p
    -Example: [Factory Pattern Example of shape](https://github.com/Pandey24/DesignPattern/blob/main/FactoryPattern.cs)
    -Example: [Factory Pattern Example of Animal](https://github.com/Pandey24/DesignPattern/blob/main/FactoryPatternAnimalExample.cs)
 
-3. **Abstract Factory Pattern:**
+### Abstract Factory Pattern:
    - **Why:** Provides an interface for creating families of related or dependent objects.
    - **When:** When you need to create multiple objects that work together, like GUI components.
    - **Problem:** Ensures that related objects are created consistently and are compatible with each other.
    - Example : [Abstract factory Example of Car](https://github.com/Pandey24/DesignPattern/blob/main/AbstractFactoryPattern.cs)
    - Example : [Abstract factory Example of Animal](https://github.com/Pandey24/DesignPattern/blob/main/AbstractFactoryPatternAnimalExample.cs)
-4. **Builder Pattern:**
+### Builder Pattern:
    - **Why:** Separates the construction of a complex object from its representation.
    - **When:** When you need to create complex objects step by step or with various options.
    - **Problem:** Simplifies the object creation process and allows for variations in the object's construction.
    - Example : [Builder factory Example of Computer](https://github.com/Pandey24/DesignPattern/blob/main/BuilderPattern.cs)
+### Singleton Pattern:
+   - **Why:** Ensures a class has only one instance and provides global access to it.
+   - **When:** When you want to restrict an object to a single instance, like a printer queue.
+   - **Problem:** Prevents multiple instances of a class from being created, which is helpful for managing shared resources.
+  -Example: [Singleton Pattern Example of creating object](https://github.com/Pandey24/DesignPattern/blob/main/SingletonPattern.cs)
 5. ** Prototype**
-
+**Why:** The Prototype Pattern creates new objects by copying an existing object, known as the prototype, rather than using a constructor.
+**Problem:** We need to create multiple similar object with only same object (created oneces)
+  -Example: [Prototype Pattern Example of creating multiple similar meals object](https://github.com/Pandey24/DesignPattern/blob/main/PrototypePattern.cs)
 **Structural Patterns:**
 These design patterns provide solutions to common software design challenges by promoting code reusability, flexibility, and maintainability. They can be applied to real-world situations that share similar characteristics with the problems they address, making them valuable tools for software development.
 
-* Repository pattern
-* Abstract repository pattern
+### Repository pattern 
+he Repository Pattern is a design pattern commonly used in software development,  to handle data access and interaction with a data store (e.g., a database). It is part of the architectural design patterns and can be categorized under the Structural Design Patterns.
+Purpose of the Repository Pattern:
+The main purpose of the Repository Pattern is to provide a centralized and abstracted interface to interact with data. It helps decouple the business logic and application from the details of data storage, making the code more maintainable and testable. The Repository Pattern provides a level of abstraction that shields the client code from the underlying data storage implementation, such as a relational database, NoSQL database, or web service.
+  -Example: [Repository Pattern Example ](https://github.com/Pandey24/DesignPattern/blob/main/RepositoryPattern.cs)
 
 5. **Adapter Pattern:**
    - **Why:** Allows incompatible interfaces to work together.
