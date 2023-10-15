@@ -1,14 +1,14 @@
-# # Design pattern in C#
+#  Design pattern in C
 
-## What is a design pattern:-
+### What is a design pattern:-
 A design pattern is a general, reusable solution to a common problem that occurs during software design and development. It is a template for how to solve a problem that can be used in many different situations.
-## Types of design pattern
+### Types of design pattern
 Design Patterns are categorized mainly into three categories: 
 * Creational Design Pattern
 * Structural Design Pattern
 * Behavioral Design Pattern. 
 
-** Creational Design Pattern**
+## Creational Design Pattern
 **These patterns focus on object creation and instantiation**. They provide ways to create objects while hiding the creation logic or making the system independent of the object creation process. 
 Certainly, here's a list of commonly used design patterns categorized by their purposes, along with simple explanations and real-world examples:
 
@@ -36,16 +36,19 @@ Certainly, here's a list of commonly used design patterns categorized by their p
    - **When:** When you want to restrict an object to a single instance, like a printer queue.
    - **Problem:** Prevents multiple instances of a class from being created, which is helpful for managing shared resources.
   -Example: [Singleton Pattern Example of creating object](https://github.com/Pandey24/DesignPattern/blob/main/SingletonPattern.cs)
-5. ** Prototype**
+
+### Prototype
 **Why:** The Prototype Pattern creates new objects by copying an existing object, known as the prototype, rather than using a constructor.
 **Problem:** We need to create multiple similar object with only same object (created oneces)
   -Example: [Prototype Pattern Example of creating multiple similar meals object](https://github.com/Pandey24/DesignPattern/blob/main/PrototypePattern.cs)
-**Structural Patterns:**
-These design patterns provide solutions to common software design challenges by promoting code reusability, flexibility, and maintainability. They can be applied to real-world situations that share similar characteristics with the problems they address, making them valuable tools for software development.
+
+## Structural Patterns:
+These patterns deal with class and object composition, making it easier to build complex structures from simpler components while keeping the system flexible and efficient.
 
 ### Repository pattern 
-he Repository Pattern is a design pattern commonly used in software development,  to handle data access and interaction with a data store (e.g., a database). It is part of the architectural design patterns and can be categorized under the Structural Design Patterns.
-Purpose of the Repository Pattern:
+The Repository Pattern is a design pattern commonly used in software development,  to handle data access and interaction with a data store (e.g., a database). It is part of the architectural design patterns and can be categorized under the Structural Design Patterns.
+
+**Purpose of the Repository Pattern:**
 The main purpose of the Repository Pattern is to provide a centralized and abstracted interface to interact with data. It helps decouple the business logic and application from the details of data storage, making the code more maintainable and testable. The Repository Pattern provides a level of abstraction that shields the client code from the underlying data storage implementation, such as a relational database, NoSQL database, or web service.
   -Example: [Repository Pattern Example ](https://github.com/Pandey24/DesignPattern/blob/main/RepositoryPattern.cs)
 
@@ -64,8 +67,9 @@ The main purpose of the Repository Pattern is to provide a centralized and abstr
 * Flyweight
 * Proxy
 
-**Behavioral Patterns:**
+## Behavioral Patterns:
 These patterns focus on the communication and interaction between objects, helping them work together in a flexible manner.
+
 7. **Observer Pattern:**
    - **Why:** Defines a one-to-many dependency between objects, so when one object changes, its dependents are notified.
    - **When:** When one object needs to notify others about its state changes, like stock price updates.
