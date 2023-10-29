@@ -159,23 +159,20 @@ In this example, the Customer class handles both customer data management and pa
 ### 5.Dependency Inversion Principle (DIP): 
 High-level modules should not depend on low-level modules. Both should depend on abstractions. This principle promotes loose coupling by ensuring that modules depend on abstractions rather than concrete implementations.
 
-`class MacBook`
-`{`
-`private final wiredKeyboard keyboard;`
-`private final wiredMouse mouse;`
-`public MacBook(){`
-`keyboard =wiredKeyboard();`
-`mouse=wiredMouse();`
-`}`
+`class MacBook {`
+  `private final wiredKeyboard keyboard;`
+  `private final wiredMouse mouse;`
+  `public MacBook() {`
+    `keyboard = wiredKeyboard();`
+    `mouse = wiredMouse();`
+  `}`
 `}`
 
-
-`class MacBook`
-`{`
-`private final  Keyboard _keyboard;`
-`private final  Mouse _mouse;`
-`public MacBook( Keyboard keyboard, Mouse mouse){`
-`_keyboard =keyboard;`
-`_mouse= mouse;`
-`}`
+`class MacBook {`
+  `private final Keyboard _keyboard;`
+  `private final Mouse _mouse;`
+  `public MacBook(Keyboard keyboard, Mouse mouse) {`
+    `_keyboard = keyboard;`
+    `_mouse = mouse;`
+  `}`
 `}`
