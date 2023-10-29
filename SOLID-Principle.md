@@ -3,15 +3,19 @@ a solid principle refers to the SOLID principles, a set of five design principle
 
 ## 1.Single Responsibility Principle (SRP):
  A class should have only one reason to change, meaning it should have a single responsibility or purpose.
+
 `// Violation of SRP`
+
 `public class Customer`
 `{`
     `public string Name { get; set; }`
     `public void AddCustomer() { /* Add customer to the database */ }`
     `public void ProcessPayment() { /* Process payment */ }`
 `}`
+
 In this example, the Customer class handles both customer data management and payment processing. To adhere to SRP, we can split it into two classes:
 `// Adhering to SRP`
+
 `public class Customer`
 `{`
     `public string Name { get; set; }`
@@ -22,9 +26,12 @@ In this example, the Customer class handles both customer data management and pa
     `public void ProcessPayment() { /* Process payment */ }`
 `}`
 
+
 ### 2.Open-Closed Principle (OCP):
  Software entities (classes, modules, functions) should be open for extension but closed for modification. This principle promotes the idea of designing code that can be easily extended without modifying existing code.
+
 `// Violation of OCP: Need to modify the base class to add a new shape`
+
 `public class Shape`
 `{`
     `public virtual double CalculateArea()`
@@ -43,6 +50,7 @@ In this example, the Customer class handles both customer data management and pa
 `}`
 
 `// Adhering to OCP: Extending functionality without modifying the base class`
+
 `public interface IShape`
 `{`
     `double CalculateArea();`
@@ -68,8 +76,8 @@ In this example, the Customer class handles both customer data management and pa
 
 ### 3.Liskov Substitution Principle (LSP):
  Subtypes must be substitutable for their base types. This principle ensures that objects of a superclass can be replaced with objects of its subclasses without affecting the correctness of the program.
-`using System;`
 
+`using System;`
 `public class Shape`
 `{`
     `public virtual double GetArea()`
@@ -119,7 +127,9 @@ In this example, the Customer class handles both customer data management and pa
 `}`
 ### 4.interface Segregation Principle (ISP):
  Clients should not be forced to depend on interfaces they do not use. 
+
 `//Violation of ISP`
+
 `interface restaurentEmployee`
 `{`
 `void washDishes();`
