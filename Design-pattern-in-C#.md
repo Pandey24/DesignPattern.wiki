@@ -1,5 +1,3 @@
-#  Design pattern in C
-
 ### What is a design pattern:-
 A design pattern is a general, reusable solution to a common problem that occurs during software design and development. It is a template for how to solve a problem that can be used in many different situations.
 ### Types of design pattern
