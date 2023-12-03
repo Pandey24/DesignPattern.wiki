@@ -3,176 +3,177 @@ a solid principle refers to the SOLID principles, a set of five design principle
 
 ## 1.Single Responsibility Principle (SRP):
  A class should have only one reason to change, meaning it should have a single responsibility or purpose.
-
-`// Violation of SRP`
-
-`public class Customer`
-`{`
-    `public string Name { get; set; }`
-    `public void AddCustomer() { /* Add customer to the database */ }`
-    `public void ProcessPayment() { /* Process payment */ }`
-`}`
-
+```C#
+// Violation of SRP
+public class Customer
+{
+    public string Name { get; set; }
+    public void AddCustomer() { /* Add customer to  the database */ }
+    public void ProcessPayment() { /* Process payment */ }
+}
+```
 In this example, the Customer class handles both customer data management and payment processing. To adhere to SRP, we can split it into two classes:
-`// Adhering to SRP`
+```C#
+// Adhering to SRP
+public class Customer
+{
+    public string Name { get; set; }
+}
 
-`public class Customer`
-`{`
-    `public string Name { get; set; }`
-`}`
-
-`public class PaymentProcessor`
-`{`
-    `public void ProcessPayment() { /* Process payment */ }`
-`}`
-
-
+public class PaymentProcessor
+{
+    public void ProcessPayment() { /* Process payment */ }
+}
+```
 ### 2.Open-Closed Principle (OCP):
  Software entities (classes, modules, functions) should be open for extension but closed for modification. This principle promotes the idea of designing code that can be easily extended without modifying existing code.
 
-`// Violation of OCP: Need to modify the base class to add a new shape`
+// Violation of OCP
+public class Shape
+{
+    public virtual double CalculateArea() { return 0; }
+}
 
-`public class Shape`
-`{`
-    `public virtual double CalculateArea()`
-    `{`
-        `return 0;`
-    `}`
-`}`
+public class Circle : Shape
+{
+    public double Radius { get; set; }
+    public override double CalculateArea() { return Math.PI * Radius * Radius; }
+}
 
-`public class Rectangle : Shape`
-`{`
-    `public override double CalculateArea()`
-    `{`
-        `// Calculate area of rectangle`
-        `return width * height;`
-    `}`
-`}`
+public class Rectangle : Shape
+{
+    public double Width { get; set; }
+    public double Height { get; set; }
+    public override double CalculateArea() { return Width * Height; }
+}
+To adhere to OCP, we can introduce an abstraction (interface) and use it for extensions:
+// Adhering to OCP
+public interface IShape
+{
+    double CalculateArea();
+}
 
-`// Adhering to OCP: Extending functionality without modifying the base class`
+public class Circle : IShape
+{
+    public double Radius { get; set; }
+    public double CalculateArea() { return Math.PI * Radius * Radius; }
+}
 
-`public interface IShape`
-`{`
-    `double CalculateArea();`
-`}`
-
-`public class Rectangle : IShape`
-`{`
-    `public double CalculateArea()`
-    `{`
-        `// Calculate area of rectangle`
-        `return width * height;`
-    `}`
-`}`
-
-`public class Circle : IShape`
-`{`
-    `public double CalculateArea()`
-    `{`
-        `// Calculate area of circle`
-        `return Math.PI * radius * radius;`
-    `}`
-`}`
+public class Rectangle : IShape
+{
+    public double Width { get; set; }
+    public double Height { get; set; }
+    public double CalculateArea() { return Width * Height; }
+}
 
 ### 3.Liskov Substitution Principle (LSP):
  Subtypes must be substitutable for their base types. This principle ensures that objects of a superclass can be replaced with objects of its subclasses without affecting the correctness of the program.
 
-`using System;`
-`public class Shape`
-`{`
-    `public virtual double GetArea()`
-    `{`
-        `return 0;`
-    `}`
-`}`
+public class Bird
+{
+    public virtual void Fly()
+    {
+        Console.WriteLine("A bird can fly.");
+    }
+}
 
-`public class Rectangle : Shape`
-`{`
-    `public double Width { get; set; }`
-    `public double Height { get; set; }`
+public class Ostrich : Bird
+{
+    public override void Fly()
+    {
+        Console.WriteLine("An ostrich cannot fly.");
+    }
+}
+In this case, the Ostrich class violates the Liskov Substitution Principle because it doesn't behave like a typical bird. It would be better to create a separate class for flightless birds or adjust the design.
 
-    `public override double GetArea()`
-    `{`
-        `return Width * Height;`
-    `}`
-`}`
+4. Interface Segregation Principle (ISP):
 
-`public class Program`
-`{`
-    `public static double CalculateTotalArea(Shape[] shapes)`
-    `{`
-        `double totalArea = 0;`
-        `foreach (var shape in shapes)`
-        `{`
-            `totalArea += shape.GetArea();`
-        `}`
-        `return totalArea;`
-    `}`
+The ISP states that clients should not be forced to depend on interfaces they do not use. Here's an example:
 
-    `public static void Main()`
-    `{`
-        `// Create an array of shapes including rectangles`
-        `Shape[] shapes = new Shape[]`
-        `{`
-            `new Rectangle { Width = 5, Height = 4 },`
-            `new Rectangle { Width = 3, Height = 7 },`
-            `new Shape(), // A generic shape with area 0`
-        `};`
 
-        `// Calculate the total area of all shapes`
-        `double totalArea = CalculateTotalArea(shapes);`
+// Violation of ISP
+public interface IWorker
+{
+    void Work();
+    void Eat();
+}
 
-        `Console.WriteLine("Total Area of Shapes: " + totalArea);`
-    `}`
-`}`
-### 4.interface Segregation Principle (ISP):
- Clients should not be forced to depend on interfaces they do not use. 
+public class Manager : IWorker
+{
+    public void Work() { /* Managing tasks */ }
+    public void Eat() { /* Having lunch */ }
+}
 
-`//Violation of ISP`
+public class Programmer : IWorker
+{
+    public void Work() { /* Writing code */ }
+    public void Eat() { /* Having lunch */ }
+}
+In this case, both Manager and Programmer are forced to implement the Eat method, even though it's not relevant to their roles. To adhere to ISP, we can split the interface:
 
-`interface restaurentEmployee`
-`{`
-`void washDishes();`
-`void serveCustomer();`
-`void takeOrder();`
-`void cookFood()`
-`}`
+// Adhering to ISP
+public interface IWorker
+{
+    void Work();
+}
 
-`class waiter : RestaurentEmployee`
-`{`
-`// now we need to implement all method of RestaurentEmployee interface`
-`}`
+public interface IEater
+{
+    void Eat();
+}
 
-`///`
-`interface Iwaiter`
-`{`
-`void serveCustomer();`
-`void takeOrder();`
-`}`
+public class Manager : IWorker, IEater
+{
+    public void Work() { /* Managing tasks */ }
+    public void Eat() { /* Having lunch */ }
+}
 
-`interface Iwaiter`
-`{`
-`void serveCustomer();`
-`void takeOrder();`
-`}`
+public class Programmer : IWorker
+{
+    public void Work() { /* Writing code */ }
+}
+Now, each class implements only the methods relevant to its role.
 
-### 5.Dependency Inversion Principle (DIP): 
-High-level modules should not depend on low-level modules. Both should depend on abstractions. This principle promotes loose coupling by ensuring that modules depend on abstractions rather than concrete implementations.
+5. Dependency Inversion Principle (DIP):
 
-`class MacBook {`
-  `private final wiredKeyboard keyboard;`
-  `private final wiredMouse mouse;`
-  `public MacBook() {`
-    `keyboard = wiredKeyboard();`
-    `mouse = wiredMouse();`
-  `}`
-`}`
+The DIP states that high-level modules should not depend on low-level modules. Both should depend on abstractions. Here's an example:
 
-`class MacBook {`
-  `private final Keyboard _keyboard;`
-  `private final Mouse _mouse;`
-  `public MacBook(Keyboard keyboard, Mouse mouse) {`
-    `_keyboard = keyboard;`
-    `_mouse = mouse;`
-  `}`
-`}`
+// Violation of DIP
+public class LightBulb
+{
+    public void TurnOn() { /* Turn on the light bulb */ }
+}
+
+public class Switch
+{
+    private LightBulb bulb = new LightBulb();
+    
+    public void Flip() { bulb.TurnOn(); }
+}
+In this case, the Switch class depends directly on the LightBulb class. To adhere to DIP, we can introduce an abstraction:
+
+// Adhering to DIP
+public interface ISwitchable
+{
+    void TurnOn();
+}
+
+public class LightBulb : ISwitchable
+{
+    public void TurnOn() { /* Turn on the light bulb */ }
+}
+
+public class Switch
+{
+    private ISwitchable device;
+
+    public Switch(ISwitchable device)
+    {
+        this.device = device;
+    }
+
+    public void Flip()
+    {
+        device.TurnOn();
+    }
+}
