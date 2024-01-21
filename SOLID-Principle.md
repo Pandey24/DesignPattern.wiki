@@ -67,8 +67,11 @@ public class Rectangle : IShape
 }
 
 ### 3.Liskov Substitution Principle (LSP):
- Subtypes must be substitutable for their base types. This principle ensures that objects of a superclass can be replaced with objects of its subclasses without affecting the correctness of the program.
-
+This principle ensures that objects of a base class can be replaced with objects of its derived class. and it should not break functionality of any existing class.
+Why we use this: It example simply look like simple inheritance so why we use this.
+=> if a class have current relationship this is not violated.** So this principle make sure that base class all functions are implemented on derived class**
+Example 
+if a class  taking object of base class so when we replace this object the derive class object then the function functionality should not break.
 public class Bird
 {
     public virtual void Fly()
