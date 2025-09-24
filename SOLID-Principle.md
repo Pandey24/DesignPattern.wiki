@@ -1,34 +1,59 @@
 ## SOLID Principle :
-a solid principle refers to the SOLID principles, a set of five design principles that aim to make software systems more maintainable, flexible, and understandable.
+a solid principle refers to a set of five design principles that aim to make software systems more maintainable, flexible, and understandable.I have used it in my recent project
 
 ## 1.Single Responsibility Principle (SRP):
  A class should have only one reason to change, meaning it should have a single responsibility or purpose.
+
+In my ASP.NET Core API project, I separated business logic from data access.
+
+OrderService handled order operations.
+
+OrderRepository handled database CRUD.
+
+EmailNotificationService handled email sending.
+
+✅ This kept classes focused and easy to test.
 ```C#
 // Violation of SRP
-public class Customer
+public class order
 {
-    public string Name { get; set; }
-    public void AddCustomer() { /* Add customer to  the database */ }
-    public void ProcessPayment() { /* Process payment */ }
+    public string OrderId { get; set; }
+public string Order{ get; set; }
+    public void AddOrder() { /* Add order to  the database */ }
+    public void EmailNotificationService () { /* Process payment */ }
 }
 ```
-In this example, the Customer class handles both customer data management and payment processing. To adhere to SRP, we can split it into two classes:
+//break this class into below to foll SRP
 ```C#
 // Adhering to SRP
-public class Customer
+public class OrderService 
 {
-    public string Name { get; set; }
+    public string OrderId { get; set; }
+public string Order{ get; set; }
 }
 
-public class PaymentProcessor
+public class OrderRepository 
 {
-    public void ProcessPayment() { /* Process payment */ }
+      public void AddOrder() { /* Add order to  the database */ }
+//all crud operation
+}
+public class EmailNotificationService 
+{
+       public bool sendMail();
 }
 ```
 ### 2.Open-Closed Principle (OCP):
  Software entities (classes, modules, functions) should be open for extension but closed for modification. This principle promotes the idea of designing code that can be easily extended without modifying existing code.
+Example:
+We had different payment methods (PayPal, Stripe, CreditCard).
 
-// Violation of OCP
+I created an IPaymentService interface.
+
+Each payment type (PayPalService, StripeService) implemented it.
+
+When a new method was added, I just created a new class without modifying existing code.
+
+// other example Violation of OCP
 public class Shape
 {
     public virtual double CalculateArea() { return 0; }
@@ -68,6 +93,10 @@ public class Rectangle : IShape
 
 ### 3.Liskov Substitution Principle (LSP):
 This principle ensures that objects of a base class can be replaced with objects of its derived class. and it should not break functionality of any existing class.
+Example: 
+We had a BaseReport class, and different reports (PdfReport, ExcelReport) derived from it.
+All subclasses followed the contract of the base class, so anywhere BaseReport was used, I could pass a PdfReport or ExcelReport without issues.
+Example 2: 
 Why we use this: It example simply look like simple inheritance so why we use this.
 => if a class have current relationship this is not violated.** So this principle make sure that base class all functions are implemented on derived class**
 Example 
@@ -90,9 +119,18 @@ public class Ostrich : Bird
 In this case, the Ostrich class violates the Liskov Substitution Principle because it doesn't behave like a typical bird. It would be better to create a separate class for flightless birds or adjust the design.
 
 4. Interface Segregation Principle (ISP):
-
 The ISP states that clients should not be forced to depend on interfaces they do not use. Here's an example:
+Example: 
+Instead of one big interface IUserService with methods like CreateUser, SendEmail, GenerateReport,
+I split it into smaller interfaces:
 
+IUserRepository (CRUD)
+
+IEmailService (Emails)
+
+IReportService (Reports)
+
+//Example 2
 
 // Violation of ISP
 public interface IWorker
@@ -138,9 +176,11 @@ public class Programmer : IWorker
 Now, each class implements only the methods relevant to its role.
 
 5. Dependency Inversion Principle (DIP):
-
 The DIP states that high-level modules should not depend on low-level modules. Both should depend on abstractions. Here's an example:
-
+Example: 
+In my ASP.NET Core project, controllers depended on IOrderService instead of directly depending on OrderService or OrderRepository.
+I used constructor injection and registered services in the DI container.
+Example 2: 
 // Violation of DIP
 public class LightBulb
 {
