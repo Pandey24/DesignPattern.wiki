@@ -45,178 +45,246 @@ public class EmailNotificationService
 ### 2.Open-Closed Principle (OCP):
  Software entities (classes, modules, functions) should be open for extension but closed for modification. This principle promotes the idea of designing code that can be easily extended without modifying existing code.
 Example:
-We had different payment methods (PayPal, Stripe, CreditCard).
+### Multiple payment methods (PayPal, Stripe, RazorPay…)
 
-I created an IPaymentService interface.
-
-Each payment type (PayPalService, StripeService) implemented it.
-
-When a new method was added, I just created a new class without modifying existing code.
-
-// other example Violation of OCP
-public class Shape
+1️⃣ Create Common Interface
+```c#
+public interface IPaymentMethod
 {
-    public virtual double CalculateArea() { return 0; }
+    string Name { get; }   // identify payment type
+    void Pay(decimal amount);
 }
 
-public class Circle : Shape
+```
+2️⃣ Implement Different Payments
+```c#
+public class PayPalPayment : IPaymentMethod
 {
-    public double Radius { get; set; }
-    public override double CalculateArea() { return Math.PI * Radius * Radius; }
+    public string Name => "PayPal";
+
+    public void Pay(decimal amount)
+    {
+        Console.WriteLine($"Paid {amount} using PayPal");
+    }
 }
 
-public class Rectangle : Shape
+public class StripePayment : IPaymentMethod
 {
-    public double Width { get; set; }
-    public double Height { get; set; }
-    public override double CalculateArea() { return Width * Height; }
-}
-To adhere to OCP, we can introduce an abstraction (interface) and use it for extensions:
-// Adhering to OCP
-public interface IShape
-{
-    double CalculateArea();
+    public string Name => "Stripe";
+
+    public void Pay(decimal amount)
+    {
+        Console.WriteLine($"Paid {amount} using Stripe");
+    }
 }
 
-public class Circle : IShape
+```
+3️⃣ Register in Program.cs
+```c#
+builder.Services.AddScoped<IPaymentMethod, PayPalPayment>();
+builder.Services.AddScoped<IPaymentMethod, StripePayment>();
+
+```
+4️⃣ Inject All Payments in Controller
+```c#
+[ApiController]
+[Route("api/[controller]")]
+public class PaymentController : ControllerBase
 {
-    public double Radius { get; set; }
-    public double CalculateArea() { return Math.PI * Radius * Radius; }
+    private readonly IEnumerable<IPaymentMethod> _payments;
+
+    public PaymentController(IEnumerable<IPaymentMethod> payments)
+    {
+        _payments = payments;
+    }
+
+    [HttpPost("paypal")]
+    public IActionResult PayWithPayPal(decimal amount)
+    {
+        var payment = _payments.First(x => x.Name == "PayPal");
+        payment.Pay(amount);
+        return Ok("Paid with PayPal");
+    }
+
+    [HttpPost("stripe")]
+    public IActionResult PayWithStripe(decimal amount)
+    {
+        var payment = _payments.First(x => x.Name == "Stripe");
+        payment.Pay(amount);
+        return Ok("Paid with Stripe");
+    }
 }
 
-public class Rectangle : IShape
-{
-    public double Width { get; set; }
-    public double Height { get; set; }
-    public double CalculateArea() { return Width * Height; }
-}
-
+```
 ### 3.Liskov Substitution Principle (LSP):
-This principle ensures that objects of a base class can be replaced with objects of its derived class. and it should not break functionality of any existing class.
-Example: 
-We had a BaseReport class, and different reports (PdfReport, ExcelReport) derived from it.
-All subclasses followed the contract of the base class, so anywhere BaseReport was used, I could pass a PdfReport or ExcelReport without issues.
-Example 2: 
-Why we use this: It example simply look like simple inheritance so why we use this.
-=> if a class have current relationship this is not violated.** So this principle make sure that base class all functions are implemented on derived class**
-Example 
-if a class  taking object of base class so when we replace this object the derive class object then the function functionality should not break.
-public class Bird
+This principle ensures that objects of a **base class can be replaced with objects of its derived class.** and it should not break functionality of any existing class.
+We can use above multi payment method
+❌ Example Where LSP Would Break
+
+```c#
+public class FreePayment : IPaymentMethod
 {
-    public virtual void Fly()
+  public void Pay(decimal amount)
     {
-        Console.WriteLine("A bird can fly.");
+        throw new NotSupportedException();
     }
 }
 
-public class Ostrich : Bird
-{
-    public override void Fly()
-    {
-        Console.WriteLine("An ostrich cannot fly.");
-    }
-}
-In this case, the Ostrich class violates the Liskov Substitution Principle because it doesn't behave like a typical bird. It would be better to create a separate class for flightless birds or adjust the design.
-
-4. Interface Segregation Principle (ISP):
+```
+### 4. Interface Segregation Principle (ISP):
 The ISP states that clients should not be forced to depend on interfaces they do not use. Here's an example:
-Example: 
-Instead of one big interface IUserService with methods like CreateUser, SendEmail, GenerateReport,
-I split it into smaller interfaces:
-
-IUserRepository (CRUD)
-
-IEmailService (Emails)
-
-IReportService (Reports)
-
-//Example 2
-
-// Violation of ISP
-public interface IWorker
+❌ Bad Design (ISP Violation – Real Scenario)
+```c#
+public interface IEmployee
 {
     void Work();
-    void Eat();
+    void AttendMeeting();
+    void GenerateReport();
 }
 
-public class Manager : IWorker
+```
+```c#
+public class Developer : IEmployee
 {
-    public void Work() { /* Managing tasks */ }
-    public void Eat() { /* Having lunch */ }
+    public void Work() { }
+
+    public void AttendMeeting() { }
+
+    public void GenerateReport()
+    {
+        throw new NotImplementedException(); // ❌ Problem
+    }
 }
 
-public class Programmer : IWorker
-{
-    public void Work() { /* Writing code */ }
-    public void Eat() { /* Having lunch */ }
-}
-In this case, both Manager and Programmer are forced to implement the Eat method, even though it's not relevant to their roles. To adhere to ISP, we can split the interface:
+```
+### ✅ Correct Design (Follow ISP)
 
-// Adhering to ISP
+Break large interface into smaller ones:
+```c#
 public interface IWorker
 {
     void Work();
 }
 
-public interface IEater
+public interface IMeetingParticipant
 {
-    void Eat();
+    void AttendMeeting();
 }
 
-public class Manager : IWorker, IEater
+public interface IReportGenerator
 {
-    public void Work() { /* Managing tasks */ }
-    public void Eat() { /* Having lunch */ }
+    void GenerateReport();
 }
 
-public class Programmer : IWorker
+```
+```c#
+public class Developer : IWorker, IMeetingParticipant
 {
-    public void Work() { /* Writing code */ }
+    public void Work() { }
+
+    public void AttendMeeting() { }
 }
-Now, each class implements only the methods relevant to its role.
+
+public class Manager : IWorker, IMeetingParticipant, IReportGenerator
+{
+    public void Work() { }
+
+    public void AttendMeeting() { }
+
+    public void GenerateReport() { }
+}
+
+```
+
 
 5. Dependency Inversion Principle (DIP):
 The DIP states that high-level modules should not depend on low-level modules. Both should depend on abstractions. Here's an example:
 Example: 
-In my ASP.NET Core project, controllers depended on IOrderService instead of directly depending on OrderService or OrderRepository.
-I used constructor injection and registered services in the DI container.
-Example 2: 
-// Violation of DIP
-public class LightBulb
+❌ Bad Design (DIP Violation)
+```c#
+public class OrderService
 {
-    public void TurnOn() { /* Turn on the light bulb */ }
-}
+    private EmailService _emailService = new EmailService();
 
-public class Switch
-{
-    private LightBulb bulb = new LightBulb();
-    
-    public void Flip() { bulb.TurnOn(); }
-}
-In this case, the Switch class depends directly on the LightBulb class. To adhere to DIP, we can introduce an abstraction:
-
-// Adhering to DIP
-public interface ISwitchable
-{
-    void TurnOn();
-}
-
-public class LightBulb : ISwitchable
-{
-    public void TurnOn() { /* Turn on the light bulb */ }
-}
-
-public class Switch
-{
-    private ISwitchable device;
-
-    public Switch(ISwitchable device)
+    public void PlaceOrder()
     {
-        this.device = device;
-    }
-
-    public void Flip()
-    {
-        device.TurnOn();
+        _emailService.SendEmail();
     }
 }
+
+```
+### ✅ Correct Design (Follow DIP)
+Step 1: Create abstraction
+```c#
+public interface INotificationService
+{
+    void Send(string message);
+}
+
+```
+**Step 2: Implementations**
+```c#
+public class EmailService : INotificationService
+{
+    public void Send(string message) { }
+}
+
+public class SmsService : INotificationService
+{
+    public void Send(string message) { }
+}
+
+```
+Step 3: register in In Program.cs:
+```c#
+builder.Services.AddScoped<INotificationService, EmailService>();
+
+```
+Step 4: Inject dependency
+```c#
+public class OrderService
+{
+    private readonly INotificationService _notification;
+
+    public OrderService(INotificationService notification)
+    {
+        _notification = notification;
+    }
+
+    public void PlaceOrder()
+    {
+        _notification.Send("Order placed");
+    }
+}
+
+```
+### 🚀 SOLID – Quick Revision Table
+<html>
+<body>
+
+Principle | Full Form | Core Idea (1 Line) | Simple Project Example | Interview Keyword
+-- | -- | -- | -- | --
+S | Single Responsibility Principle | One class → One reason to change | OrderService handles order only, EmailService handles email only | Separation of concerns
+O | Open/Closed Principle | Open for extension, closed for modification | Add RazorPayPayment without changing PaymentService | Extensibility
+L | Liskov Substitution Principle | Child should replace parent without breaking behavior | StripePayment can replace IPaymentMethod | Polymorphism safety
+I | Interface Segregation Principle | Don't force unused methods | Split IRepository into IReadRepository & IWriteRepository | Small interfaces
+D | Dependency Inversion Principle | Depend on abstraction, not concrete class | OrderService depends on INotificationService | Loose coupling
+
+
+</body>
+</html>
+
+### 30-Second Interview Version
+
+SOLID is a set of 5 object-oriented principles that improve maintainability and scalability.
+* SRP ensures one responsibility per class.
+* OCP allows extension without modifying existing code.
+* LSP ensures derived classes don’t break parent behavior.
+* ISP promotes smaller, focused interfaces.
+* DIP ensures high-level modules depend on abstractions, implemented using Dependency Injection.
+
+### 🔥 Common Interview Trap
+
+❓ Is DI part of SOLID?
+👉 No. DI is a technique.
+👉 It helps implement DIP.
